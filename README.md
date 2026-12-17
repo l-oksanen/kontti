@@ -45,7 +45,18 @@ installs the toolchain a project names in `lean-toolchain` into
 `~/.elan` of the home when it is first used: about 3 GB per Lean
 version. Likewise uv for Python: `uv sync` installs the Python of
 `requires-python` (`.python-version`) into the home and the project's
-dependencies into its `.venv`. `examples/` has a Hello world of each.
+dependencies into its `.venv`. And rustup for Rust: `rustup default
+stable` (or a project's `rust-toolchain.toml`) installs a toolchain into
+`~/.rustup`, and `cargo install` into `~/.cargo`. `examples/` has a
+Hello world of Lean and of Python.
+
+Besides git, ripgrep, jq and the usual command-line tools, the image has
+a C and C++ compiler (`build-essential`, `pkg-config`), Graphviz,
+PDF and DjVu tools (poppler, qpdf, mupdf, djvulibre), ImageMagick, cairo
+and a font, fish, bubblewrap (the sandbox of Claude Code), sqlite3, xxd
+and tree. TeX is not in the image: TinyTeX in the home, whose `tlmgr`
+installs a package when a document needs it, runs with the libraries of
+the image.
 
 A fish package ([fisher](https://github.com/jorgebucaran/fisher)
 layout): `kontti build` and `kontti install` run on your machine; the
