@@ -40,7 +40,8 @@ Settings, in ${XDG_CONFIG_HOME:-~/.config}/kontti/config, lines NAME=VALUE
     image=${XDG_DATA_HOME:-~/.local/share}/kontti/kontti.sif
     network=isolated
 `kontti install` makes ~/images/kontti.sif the default image on the
-host, and host the default network.
+host, and host the default network. KONTTI_HOME and KONTTI_IMAGE, if
+set, override home and image.
 EOF
 }
 
@@ -73,6 +74,9 @@ if [ -f "$config" ]; then
         esac
     done <"$config"
 fi
+# For a run of its own (a home and an image per agent, say)
+[ -n "$KONTTI_HOME" ] && home=$KONTTI_HOME
+[ -n "$KONTTI_IMAGE" ] && image=$KONTTI_IMAGE
 case $network in
     isolated | host) ;;
     *) die "network is isolated or host, not '$network' (in $config)" ;;

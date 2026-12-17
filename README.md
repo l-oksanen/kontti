@@ -89,6 +89,9 @@ image=~/.local/share/kontti/kontti.sif
 network=isolated
 ```
 
+`KONTTI_HOME` and `KONTTI_IMAGE` in the environment, if set, override
+`home` and `image` for one run: several agents, say, each with a home
+and an image of its own.
 The image is in `$XDG_DATA_HOME` if that is set. `kontti install` makes
 `~/images/kontti.sif` the default image of the launcher on the host,
 and `host` its default network.
